@@ -109,7 +109,28 @@ Artigo e slides (depois do pipeline): `make documentos` (precisa de LaTeX) ou
 ## 5. Resultados principais
 
 <!-- RESULTADOS:INICIO -->
-_Este bloco é preenchido automaticamente por `src/evaluation/avaliacao.py` ao fim do pipeline._
+_Bloco gerado automaticamente por `src/evaluation/avaliacao.py`. Não edite à mão._
+
+**Métrica primária: F1-macro.** Base: 58.480 jovens (2023, 2024 e 2025), 15 folds pareados.
+
+| Modelo | F1-macro CV (média ± dp) | IC 95% (CV) | F1-macro teste [IC 95%] | Ganho vs. majoritária |
+| ------ | ------------------------ | ----------- | ----------------------- | --------------------- |
+| Hist. Gradient Boosting | 0,268 ± 0,005 | [0,262; 0,274] | 0,273 [0,264; 0,281] | 186% |
+| **Regressão logística** | 0,267 ± 0,004 | [0,262; 0,272] | 0,269 [0,260; 0,277] | 184% |
+| Random Forest | 0,261 ± 0,003 | [0,257; 0,265] | 0,262 [0,254; 0,271] | 178% |
+| k-NN | 0,237 ± 0,005 | [0,230; 0,243] | 0,233 [0,224; 0,241] | 152% |
+| Baseline (sorteio estratificado) | 0,166 ± 0,004 | [0,161; 0,171] | 0,166 [0,160; 0,173] | 77% |
+| Baseline (classe majoritária) | 0,094 ± 0,001 | [0,093; 0,095] | 0,095 [0,094; 0,097] | 0% |
+
+- **Friedman:** χ² = 71,7, p < 0,001 → rejeita-se H0 de desempenho igual.
+- **Campeão da CV vs. 2º colocado:** diferença 0,002 [-0,003; 0,007], Wilcoxon-Holm p = 0,188, t corrigido p = 0,491, Cliff δ = 0,23 (pequeno).
+- **Conclusão prática:** Os dados não sustentam diferença entre o Hist. Gradient Boosting (campeão da CV) e: Regressão logística (Wilcoxon-Holm e t corrigido de Nadeau–Bengio); contra o 2º colocado, a diferença foi de 0,2 ponto(s) percentual(is) (Wilcoxon-Holm p = 0,188, t corrigido p = 0,491). Entre os empatados, recomenda-se o mais simples: Regressão logística.
+- **Aprendeu além do trivial?** Sim: o campeão supera os dois baselines com diferença significativa em todos os testes.
+- **Teto empírico:** jovens com o mesmo perfil dão motivos diferentes; mesmo um classificador perfeito sobre esses 6 atributos acertaria no máximo ≈ 46,1% (in-sample).
+- **Atributos mais importantes:** sexo, idade e zona (urbana/rural).
+- **Pior subgrupo:** sexo = Mulher (F1-macro 0,139, n = 4863).
+
+Figuras: [comparação](reports/figures/figura-comparacao-modelos.png) · [diferença crítica](reports/figures/figura-diferenca-critica.png) · [matriz de confusão](reports/figures/figura-matriz-confusao.png) · [importância](reports/figures/figura-importancia-atributos.png) · [subgrupos](reports/figures/figura-subgrupos.png)
 <!-- RESULTADOS:FIM -->
 
 ## 6. Limitações
